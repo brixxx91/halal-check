@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Halal Check</title>
+<meta name="description" content="Scan a barcode or search a product, restaurant or store to see if it is halal certified, with the source for every answer.">
+<meta name="theme-color" content="#0f5348">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Halal Check">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header>
+  <h1>Halal Check</h1>
+  <p>Scan a barcode or search a product, restaurant or store. Every answer shows its source.</p>
+</header>
+<main>
+  <form class="search" id="f" role="search">
+    <label for="q" class="kind">Name, brand or barcode</label>
+    <div class="field">
+      <input type="search" id="q" autocomplete="off" enterkeyhint="search" placeholder="e.g. Crescent chicken, Wingstop">
+      <button type="submit" class="go">Search</button>
+    </div>
+    <button type="button" id="scan" class="scanbtn">Scan a barcode</button>
+    <div class="chips" id="chips" aria-label="Filter">
+      <button type="button" data-k="all" aria-pressed="true">All</button>
+      <button type="button" data-k="fast">Fast food</button>
+      <button type="button" data-k="rest">Restaurants</button>
+      <button type="button" data-k="prod">Products</button>
+      <button type="button" data-k="store">Stores</button>
+    </div>
+    <div class="recent" id="recent"></div>
+  </form>
+
+  <div id="scanner" class="scanner" hidden>
+    <video id="vid" playsinline muted></video>
+    <div class="aim" aria-hidden="true"></div>
+    <p id="scanmsg">Point the camera at the barcode.</p>
+    <button type="button" id="stop">Close camera</button>
+  </div>
+
+  <section id="product" aria-live="polite"></section>
+
+  <h2 id="rh">Checked so far</h2>
+  <div class="res" id="res"></div>
+
+  <section id="off" aria-live="polite"></section>
+
+  <h2>Verify it yourself</h2>
+  <div class="links" id="links"></div>
+
+  <h2>Reading a package in the store</h2>
+  <ul class="tips">
+    <li>Look for a certifier's mark, such as IFANCA (crescent M), ISA, ISNA, HFSAA or HMS. A named certifier's mark is stronger than the word "halal" alone.</li>
+    <li>Product results come from Open Food Facts, a free database that volunteers fill in. A halal label there means someone recorded it from the package: check the package to confirm.</li>
+    <li>Restaurants are certified per location. A chain that is not certified nationally can still have a certified franchise near you, and the reverse.</li>
+  </ul>
+  <p class="note">This is a reference tool, not a certifier. Product data: <a href="https://world.openfoodfacts.org" target="_blank" rel="noopener">Open Food Facts</a> (ODbL). Curated list last checked 9 Dec 2026; statuses are for US locations unless stated.</p>
+</main>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

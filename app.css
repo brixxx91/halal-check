@@ -1,0 +1,62 @@
+
+/*
+VOICE: calm, factual, neutral, like a pharmacist's reference card.
+IDEA: a pocket lookup card: one search field, one clear verdict with its source.
+PICTURE: the search bar and the verdict cards are the picture, at the top.
+COLOUR and TYPE: deep teal band, white ground, status colours only for verdicts; Fraunces title, Inter body.
+LAYOUT: one column up to 680px, search first, results, then "verify it yourself" links.
+*/
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1513);--ink:light-dark(#14201d,#e8efec);--mut:light-dark(#5b6b67,#9fb0ab);--line:light-dark(#dfe6e3,#24312d);--card:light-dark(#f6f8f7,#151f1c);--band:#0f5348;--acc:light-dark(#0f5348,#7fd3c0);
+--ok:light-dark(#0d6b3a,#6fdc9c);--okb:light-dark(#e3f4ea,#13301f);--some:light-dark(#8a5a00,#f2c46b);--someb:light-dark(#fbf0d9,#33280f);--no:light-dark(#9b2c2c,#f29b9b);--nob:light-dark(#fbe7e6,#361818);--unk:light-dark(#4b5563,#c3cad6);--unkb:light-dark(#eceff3,#20262f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+header{background:var(--band);color:#fff;padding:28px max(5vw,16px) 64px}
+header h1{font:600 clamp(32px,7vw,44px)/1.05 Fraunces,Georgia,serif;margin:0 0 8px;text-wrap:balance}
+header p{margin:0;max-width:34em;color:#d4ebe5}
+main{max-width:680px;margin:-44px auto 0;padding:0 max(4vw,14px) 48px}
+.search{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:14px;box-shadow:0 10px 30px rgba(0,0,0,.12)}
+.field{display:flex;gap:8px}
+input[type=search]{flex:1;font:16px Inter,system-ui,sans-serif;padding:14px 16px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);min-height:52px}
+input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+button{font:600 15px Inter,system-ui,sans-serif;min-height:44px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);padding:0 16px;cursor:pointer}
+button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--bg)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.recent{margin-top:10px;font-size:14px;color:var(--mut);display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.recent button{min-height:36px;font-weight:500;font-size:14px;padding:0 12px}
+h2{font:600 20px/1.2 Inter,system-ui,sans-serif;margin:28px 0 12px}
+.res{display:grid;gap:12px}
+.card{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--card)}
+.top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;flex-wrap:wrap}
+.name{font-weight:700;font-size:18px}
+.kind{font-size:13px;color:var(--mut)}
+.badge{font-weight:700;font-size:14px;padding:5px 10px;border-radius:999px;white-space:nowrap}
+.b-cert{color:var(--ok);background:var(--okb)}.b-some{color:var(--some);background:var(--someb)}.b-no{color:var(--no);background:var(--nob)}.b-unk{color:var(--unk);background:var(--unkb)}
+.card p{margin:8px 0 6px}
+.src{font-size:13px;color:var(--mut)}
+a{color:var(--acc)}
+.empty{border:1.5px dashed var(--line);border-radius:14px;padding:16px;color:var(--mut)}
+.links{display:grid;gap:10px}
+.links a{display:flex;justify-content:space-between;gap:12px;align-items:center;text-decoration:none;border:1px solid var(--line);border-radius:12px;padding:12px 14px;min-height:52px;color:var(--ink);background:var(--bg)}
+.links a span{font-size:13px;color:var(--mut);display:block}
+.links a::after{content:"↗";color:var(--acc);font-weight:700}
+.tips{padding-left:1.2em}.tips li{margin:6px 0}
+.note{font-size:14px;color:var(--mut);border-top:1px solid var(--line);margin-top:32px;padding-top:16px}
+@media (prefers-reduced-motion:no-preference){.card{animation:in .18s ease-out}@keyframes in{from{opacity:0;transform:translateY(4px)}}}
+
+body{padding-bottom:env(safe-area-inset-bottom)}
+header{padding-top:calc(28px + env(safe-area-inset-top))}
+.go{background:var(--acc);border-color:var(--acc);color:var(--bg);border-radius:12px;min-height:52px}
+.scanbtn{width:100%;margin-top:10px;min-height:52px;border-radius:12px;font-size:16px;background:var(--card)}
+.scanner{position:relative;margin-top:16px;border-radius:16px;overflow:hidden;background:#000;color:#fff;text-align:center}
+.scanner video{display:block;width:100%;max-height:60vh;object-fit:cover}
+.aim{position:absolute;left:12%;right:12%;top:35%;height:22%;border:3px solid #7fd3c0;border-radius:10px;pointer-events:none}
+.scanner p{margin:0;padding:10px 12px 4px}
+.scanner button{margin:6px 0 12px;background:#fff;color:#111;border-color:#fff}
+.prod{display:grid;grid-template-columns:84px minmax(0,1fr);gap:14px;margin-top:20px}
+.prod img{width:84px;height:84px;object-fit:contain;border-radius:10px;background:#fff}
+.flags{margin:8px 0;padding-left:1.2em}
+.spin{color:var(--mut);margin-top:20px}
+.offlist{display:grid;gap:10px}
+.offlist button{display:block;width:100%;text-align:left;border-radius:12px;padding:10px 14px;font-weight:500;background:var(--card)}
+.offlist button small{display:block;color:var(--mut);font-weight:400}
