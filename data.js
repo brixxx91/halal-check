@@ -8,14 +8,18 @@ var S={
   wm:["HalalSpy Walmart guide (third-party)","https://halalspy.com/halal-grocery/supermarkets/walmart-halal/"],
   al:["HalalSpy ALDI guide (third-party)","https://halalspy.com/halal-grocery/supermarkets/aldi-halal/"],
   sc:["Sam's Club product listing","https://www.samsclub.com/s/crescent+chicken"],
+  dvmo:["Dave's Hot Chicken Missouri page (official)","https://restaurants.daveshotchicken.com/mo/"],
+  hwd:["Halal Watch: Dave's Hot Chicken (Nov 2026)","https://halalwatch.us/is-daves-hot-chicken-halal"],
   hw:["HalalWatch: products that are not halal","https://halalwatch.us/8-products-you-didn-t-know-were-not-halal"],
   none:["No reliable source found yet","https://www.google.com/search?q=halal"]
 };
-var L={cert:"Certified",some:"Some locations",no:"Not certified (US)",unk:"Unknown"};
+var L={cert:"Certified",claim:"Halal claim",some:"Some locations",no:"Not certified (US)",unk:"Unknown"};
+/* cert = a named certifier backs it. claim = the business says halal but names no certifier.
+   r = regional overrides by US state code: {MO:{st,d,s}}. Shown first when that state is selected. */
 var K={fast:"Fast food chain",rest:"Restaurant chain",prod:"Grocery product",store:"Grocery store"};
 var no=(n,s,d,a)=>({n,k:"fast",st:"no",s:s||"hs",d:d||"No halal certification at US locations, per source.",a:a||""});
 var D=[
-  {n:"The Halal Guys",k:"rest",st:"cert",s:"zb",d:"Management states the chicken and beef gyro use halal-certified meat. Confirm at your location.",a:"halal guys"},
+  {n:"The Halal Guys",k:"rest",st:"claim",s:"zb",d:"Management states the chicken and beef gyro use halal-certified meat, but no certifier is named in the source. Confirm at your location.",a:"halal guys"},
   {n:"Saffron Road",k:"prod",st:"cert",s:"wm",d:"Frozen meals and chickpea snacks, certified by IFANCA per source. Sold at Walmart.",a:"frozen meals chickpea snacks"},
   {n:"Crescent Foods",k:"prod",st:"cert",s:"wm",d:"Hand-cut halal chicken, certified by HMS (Shariah Board of America) per source. Sold at Walmart and Sam's Club.",a:"chicken halal chicken breast"},
   {n:"Midamar",k:"prod",st:"cert",s:"wm",d:"Halal beef and chicken, certified by Islamic Services of America (ISA) per source. Sold at Walmart.",a:"beef chicken"},
@@ -33,7 +37,8 @@ var D=[
   {n:"Kellogg's Frosted Mini-Wheats",k:"prod",st:"no",s:"hw",d:"Not certified; contains beef gelatin, per source. Pop-Tarts and Rice Krispies Treats also listed with gelatin.",a:"kelloggs mini wheats pop tarts rice krispies"},
   {n:"Altoids (original sugared)",k:"prod",st:"no",s:"hw",d:"Not certified; contains pork gelatin, per source.",a:"altoids mints"},
   {n:"Pillsbury Pie Crust",k:"prod",st:"no",s:"hw",d:"Not certified; contains lard, per source.",a:"pie crust lard"},
-  {n:"Dave's Hot Chicken",k:"fast",st:"some",s:"hs",d:"No chain-wide certification. Some franchises in Muslim-dense areas may source halal chicken; ask the location.",a:"daves dave"},
+  {n:"Dave's Hot Chicken",k:"fast",st:"claim",s:"hwd",d:"Dave's own US restaurant pages say they serve halal chicken. No certifier is named, and the claim covers the chicken, not every item. An earlier third-party guide (HalalSpy, Mar 2026) said there was no chain-wide certification.",a:"daves dave",
+   r:{MO:{st:"claim",s:"dvmo",d:"Dave's official Missouri page says \"our Missouri restaurants serve halal chicken\" (Chesterfield, Des Peres, Florissant, Kansas City, Lee's Summit, Wentzville). No certifier is named."}}},
   {n:"Chick-fil-A",k:"fast",st:"no",s:"ahf",d:"US locations are not halal certified and the chain does not claim halal poultry.",a:"chickfila chick fil a"},
   {n:"KFC",k:"fast",st:"no",s:"hs",d:"US KFC makes no corporate halal claim. Some other countries (e.g. UK) differ.",a:"kentucky fried chicken"},
   no("Burger King","bk","Not halal in the USA or Canada, per source. Some other countries differ.","bk"),

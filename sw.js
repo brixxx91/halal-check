@@ -1,5 +1,5 @@
 /* Caches the app shell so the checked list opens offline. Product lookups always go to the network. */
-var V = "halalcheck-v1";
+var V = "halalcheck-v2";
 var SHELL = ["./", "index.html", "app.css", "app.js", "data.js", "manifest.webmanifest", "icon-192.png", "icon-512.png"];
 self.addEventListener("install", function (e) { e.waitUntil(caches.open(V).then(function (c) { return c.addAll(SHELL); })); self.skipWaiting(); });
 self.addEventListener("activate", function (e) {

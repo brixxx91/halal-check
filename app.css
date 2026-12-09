@@ -60,3 +60,9 @@ header{padding-top:calc(28px + env(safe-area-inset-top))}
 .offlist{display:grid;gap:10px}
 .offlist button{display:block;width:100%;text-align:left;border-radius:12px;padding:10px 14px;font-weight:500;background:var(--card)}
 .offlist button small{display:block;color:var(--mut);font-weight:400}
+
+.b-claim{color:var(--acc);background:var(--okb)}
+.statebox{display:flex;align-items:center;gap:10px;margin-top:12px;font-size:14px;color:var(--mut)}
+.statebox select{flex:1;font:16px Inter,system-ui,sans-serif;min-height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);padding:0 10px}
+.else{font-size:14px;color:var(--mut);border-top:1px solid var(--line);padding-top:8px}
+.else .badge{font-size:12px;padding:2px 8px}

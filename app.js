@@ -8,7 +8,12 @@
   var OFF = "https://world.openfoodfacts.org";
   var FIELDS = "code,product_name,brands,labels_tags,image_front_small_url,ingredients_text_en,ingredients_text";
   var kind = "all";
-  var rank = { cert: 0, some: 1, unk: 2, no: 3 };
+  var rank = { cert: 0, claim: 1, some: 2, unk: 3, no: 4 };
+  var STATES = { AL:"Alabama",AK:"Alaska",AZ:"Arizona",AR:"Arkansas",CA:"California",CO:"Colorado",CT:"Connecticut",DE:"Delaware",DC:"District of Columbia",FL:"Florida",GA:"Georgia",HI:"Hawaii",ID:"Idaho",IL:"Illinois",IN:"Indiana",IA:"Iowa",KS:"Kansas",KY:"Kentucky",LA:"Louisiana",ME:"Maine",MD:"Maryland",MA:"Massachusetts",MI:"Michigan",MN:"Minnesota",MS:"Mississippi",MO:"Missouri",MT:"Montana",NE:"Nebraska",NV:"Nevada",NH:"New Hampshire",NJ:"New Jersey",NM:"New Mexico",NY:"New York",NC:"North Carolina",ND:"North Dakota",OH:"Ohio",OK:"Oklahoma",OR:"Oregon",PA:"Pennsylvania",RI:"Rhode Island",SC:"South Carolina",SD:"South Dakota",TN:"Tennessee",TX:"Texas",UT:"Utah",VT:"Vermont",VA:"Virginia",WA:"Washington",WV:"West Virginia",WI:"Wisconsin",WY:"Wyoming" };
+  var SK = "halalcheck.state", state = "MO";
+  try { var sv = localStorage.getItem(SK); if (sv !== null) state = sv; } catch (e) {}
+  var REPO = "https://github.com/brixxx91/halal-check/issues/new";
+  function stOf(x) { return x.r && x.r[state] ? x.r[state].st : x.st; }
 
   /* ---------- curated list ---------- */
   function curated(raw) {
@@ -17,15 +22,23 @@
     if (q && !isCode(raw)) r = r.filter(function (x) {
       return norm(x.n + " " + x.a).indexOf(q) > -1 || norm(x.n).replace(/ /g, "").indexOf(q.replace(/ /g, "")) > -1;
     });
-    r.sort(function (a, b) { return rank[a.st] - rank[b.st] || a.n.localeCompare(b.n); });
+    r.sort(function (a, b) { return rank[stOf(a)] - rank[stOf(b)] || a.n.localeCompare(b.n); });
     return r;
   }
+  function srcLine(key) {
+    return key === "none" ? "No reliable source found yet" :
+      'Source: <a href="' + esc(S[key][1]) + '" target="_blank" rel="noopener">' + esc(S[key][0]) + "</a>";
+  }
   function card(x) {
-    var src = x.s === "none" ? "No reliable source found yet" :
-      'Source: <a href="' + esc(S[x.s][1]) + '" target="_blank" rel="noopener">' + esc(S[x.s][0]) + "</a>";
+    var reg = x.r && x.r[state], st = reg ? reg.st : x.st;
+    var fix = REPO + "?title=" + encodeURIComponent("Correction: " + x.n) + "&body=" + encodeURIComponent("What should change, and the source (link):\n\nState/location:\n");
+    var body = reg ?
+      '<p><strong>In ' + esc(STATES[state]) + ":</strong> " + esc(reg.d) + '</p><div class="src">' + srcLine(reg.s) + "</div>" +
+      '<p class="else"><strong>Elsewhere in the US:</strong> <span class="badge b-' + x.st + '">' + L[x.st] + "</span> " + esc(x.d) + '</p><div class="src">' + srcLine(x.s) + "</div>" :
+      "<p>" + esc(x.d) + '</p><div class="src">' + srcLine(x.s) + "</div>";
     return '<article class="card"><div class="top"><div><div class="name">' + esc(x.n) + '</div><div class="kind">' + K[x.k] +
-      '</div></div><span class="badge b-' + x.st + '">' + L[x.st] + "</span></div><p>" + esc(x.d) +
-      '</p><div class="src">' + src + " · checked Dec 2026</div></article>";
+      (reg ? " · " + esc(STATES[state]) : "") + '</div></div><span class="badge b-' + st + '">' + L[st] + "</span></div>" + body +
+      '<div class="src">Checked Dec 2026 · <a href="' + esc(fix) + '" target="_blank" rel="noopener">Report a correction</a></div></article>';
   }
   function renderList() {
     var raw = $("q").value.trim(), q = norm(raw), r = curated(raw);
@@ -212,6 +225,10 @@
   $("stop").addEventListener("click", stopScan);
   document.addEventListener("visibilitychange", function () { if (document.hidden) stopScan(); });
 
+  var sel = $("state");
+  sel.innerHTML = '<option value="">Anywhere in the US</option>' + Object.keys(STATES).map(function (k) { return '<option value="' + k + '">' + STATES[k] + "</option>"; }).join("");
+  sel.value = state;
+  sel.addEventListener("change", function () { state = sel.value; try { localStorage.setItem(SK, state); } catch (e) {} renderList(); });
   showR(); renderList();
   if ("serviceWorker" in navigator) window.addEventListener("load", function () { navigator.serviceWorker.register("sw.js").catch(function () {}); });
 })();
